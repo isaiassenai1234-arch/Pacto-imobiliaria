@@ -1,0 +1,267 @@
+<!--
+Pacto Imobiliaria - Single-file website
+Created for: corretor / imobiliária na Zona Sul de São Paulo
+Telefone/WhatsApp: +55 11 91328-9565 (11913289565)
+Como usar:
+ 1) Salve este arquivo como "index.html" no seu computador.
+ 2) Abra no navegador para testar localmente.
+ 3) Para publicar rapidamente: faça upload no Netlify/Surge/GitHub Pages ou em qualquer hospedagem.
+
+Observações técnicas:
+ - Galeria usa imagens de exemplo (placeholders). Substitua pelos seus arquivos em /images ou links diretos.
+ - Avaliações são salvas no armazenamento local do navegador (localStorage). Para produção, conecte a um backend.
+ - A tabela de empreendimentos permite adicionar novos itens pelo formulário.
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pacto Imobiliária — Zona Sul, São Paulo</title>
+  <link rel="icon" href="data:,"><style>
+  /* Tema: preto e dourado (preto de fundo; dourado chamativo) */
+  :root{
+    --bg:#0b0b0b;
+    --panel:#0f0f0f;
+    --gold:#d4af37; /* tom dourado */
+    --muted:#bdbdbd;
+    --accent:#ffdf7a;
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+  body{margin:0;background:linear-gradient(180deg,var(--bg),#070707);color:#fff}
+  .container{max-width:1100px;margin:30px auto;padding:24px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b38624);display:flex;align-items:center;justify-content:center;color:#070707;font-weight:800;font-size:20px}
+  h1{margin:0;font-size:24px;letter-spacing:0.4px}
+  .tag{color:var(--muted);font-size:13px}
+  .cta{display:flex;gap:10px;align-items:center}
+  .btn{background:linear-gradient(180deg,var(--gold),#b38624);color:#070707;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+  .btn.transparent{background:transparent;color:var(--gold);border:1px solid rgba(212,175,55,0.12)}
+  main{margin-top:18px}
+  .hero{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  .card{background:var(--panel);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+  .hero .intro h2{margin:0 0 8px 0}
+  .info{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .gallery img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+  .whatsapp-fixed{position:fixed;right:18px;bottom:18px;z-index:999}
+  .whatsapp-fixed a{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:linear-gradient(45deg,#25D366,#128C7E);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 28px rgba(18,140,126,0.18)}
+  .section{margin-top:18px}
+  table{width:100%;border-collapse:collapse;color:#fff}
+  th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left}
+  th{color:var(--gold);font-weight:700}
+  .add-btn{background:transparent;border:1px dashed rgba(212,175,55,0.18);padding:8px 10px;border-radius:8px;color:var(--gold);cursor:pointer}
+  .form-row{display:flex;gap:8px}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .reviews .review{padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);margin-bottom:8px}
+  footer{margin:30px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+  @media(max-width:900px){.hero{grid-template-columns:1fr} .hero .gallery img{height:120px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PI</div>
+        <div>
+          <h1>Pacto Imobiliária</h1>
+          <div class="tag">Imobiliária — Zona Sul, São Paulo</div>
+        </div>
+      </div>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/5511913289565" target="_blank">Chamar no WhatsApp</a>
+        <a class="btn transparent" href="#avaliacoes">Avaliações</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro">
+          <h2>Encontre seu próximo imóvel com a Pacto Imobiliária</h2>
+          <div class="info">Atendemos principalmente a Zona Sul de São Paulo. Compra, venda, locação e avaliações profissionais. Fale diretamente conosco pelo WhatsApp: <strong>(11) 91328-9565</strong></div>
+          <p style="color:var(--muted)">Somos especialistas em empreendimentos residenciais e comerciais. Veja alguns destaques abaixo e peça uma avaliação sem compromisso.</p>
+
+          <div class="section">
+            <h3 style="color:var(--gold);margin:0 0 8px 0">Destaques</h3>
+            <div class="gallery">
+              <img src="https://source.unsplash.com/collection/9395261/800x600" alt="empreendimento 1">
+              <img src="https://source.unsplash.com/collection/190727/800x600" alt="empreendimento 2">
+              <img src="https://source.unsplash.com/collection/852466/800x600" alt="empreendimento 3">
+              <img src="https://source.unsplash.com/collection/1424340/800x600" alt="empreendimento 4">
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0;color:var(--gold)">Contato rápido</h3>
+          <p class="info">Fale com o corretor responsável — atendimento via WhatsApp e ligação.</p>
+          <p style="margin:0 0 12px 0"><strong>WhatsApp:</strong> <a href="https://wa.me/5511913289565" target="_blank" style="color:var(--gold);text-decoration:none">(11) 91328-9565</a></p>
+
+          <div style="margin-top:12px">
+            <a class="btn" href="https://wa.me/5511913289565" target="_blank">Abrir conversa</a>
+          </div>
+
+          <hr style="margin:16px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)">
+
+          <h4 style="color:var(--gold);margin-bottom:8px">Agendar avaliação</h4>
+          <form id="leadForm" onsubmit="event.preventDefault();addLead()">
+            <label>Nome</label>
+            <input id="leadName" placeholder="Seu nome" required>
+            <label>Telefone ou WhatsApp</label>
+            <input id="leadPhone" placeholder="(11) 9xxxx-xxxx" required>
+            <label>Mensagem</label>
+            <textarea id="leadMsg" rows="3" placeholder="Breve descrição"></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" type="submit">Enviar</button>
+              <button class="btn transparent" type="button" onclick="location.href='https://wa.me/5511913289565'">Conversar</button>
+            </div>
+          </form>
+        </aside>
+      </section>
+
+      <section class="section card">
+        <h3 style="color:var(--gold);margin:0 0 12px 0">Empreendimentos</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="color:var(--muted)">Tabela com os empreendimentos listados. Você pode adicionar novos.</div>
+          <button class="add-btn" onclick="document.getElementById('showAdd').style.display='block'">+ Novo Empreendimento</button>
+        </div>
+
+        <div id="showAdd" style="display:none;margin-bottom:12px">
+          <form id="propForm" onsubmit="event.preventDefault();addProperty()">
+            <div class="form-row">
+              <div style="flex:1">
+                <label>Nome do empreendimento</label>
+                <input id="pName" required>
+              </div>
+              <div style="width:160px">
+                <label>Tipo</label>
+                <select id="pType"><option>Residencial</option><option>Comercial</option><option>Terreno</option></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <div style="flex:1">
+                <label>Endereço / Bairro</label>
+                <input id="pAddr">
+              </div>
+              <div style="width:160px">
+                <label>Valor (R$)</label>
+                <input id="pPrice" type="number" step="0.01">
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" type="submit">Adicionar</button>
+              <button class="btn transparent" type="button" onclick="document.getElementById('showAdd').style.display='none'">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="overflow:auto">
+          <table id="propsTable">
+            <thead>
+              <tr><th>Empreendimento</th><th>Tipo</th><th>Local</th><th>Valor (R$)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Riverview Residence</td><td>Residencial</td><td>Vila Olímpia, Zona Sul</td><td>1.200.000,00</td></tr>
+              <tr><td>Plaza Comercial Sul</td><td>Comercial</td><td>Morumbi, Zona Sul</td><td>3.500.000,00</td></tr>
+              <tr><td>Jardins Terrace</td><td>Residencial</td><td>Jardins, Zona Sul</td><td>2.400.000,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="avaliacoes" class="section card reviews">
+        <h3 style="color:var(--gold);margin:0 0 12px 0">Avaliações de clientes</h3>
+        <p class="info">Deixe a sua avaliação — isso ajuda outros clientes a confiar na Pacto Imobiliária.</p>
+        <form id="reviewForm" onsubmit="event.preventDefault();addReview()">
+          <label>Nome</label>
+          <input id="rName" required>
+          <label>Avaliação (1-5)</label>
+          <select id="rRate"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          <label>Comentário</label>
+          <textarea id="rText" rows="3" placeholder="Escreva sua opinião"></textarea>
+          <div style="margin-top:10px"><button class="btn" type="submit">Enviar avaliação</button></div>
+        </form>
+
+        <div id="reviewsList" style="margin-top:12px">
+          <!-- avaliações serão injetadas aqui -->
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> Pacto Imobiliária — Zona Sul, São Paulo • Contato: (11) 91328-9565
+    </footer>
+  </div>
+
+  <div class="whatsapp-fixed">
+    <a href="https://wa.me/5511913289565" target="_blank">📲(11) 91328-9565 — WhatsApp</a>
+  </div>
+
+<script>
+  document.getElementById('year').innerText = new Date().getFullYear();
+
+  function addProperty(){
+    const name = document.getElementById('pName').value.trim();
+    const type = document.getElementById('pType').value;
+    const addr = document.getElementById('pAddr').value.trim();
+    const price = document.getElementById('pPrice').value;
+    if(!name) return alert('Informe o nome do empreendimento');
+    const tbody = document.querySelector('#propsTable tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${escapeHtml(name)}</td><td>${escapeHtml(type)}</td><td>${escapeHtml(addr)}</td><td>${price ? Number(price).toLocaleString('pt-BR',{minimumFractionDigits:2}) : '-'}</td>`;
+    tbody.appendChild(tr);
+    document.getElementById('propForm').reset();
+    document.getElementById('showAdd').style.display='none';
+  }
+
+  function addLead(){
+    const name = document.getElementById('leadName').value.trim();
+    const phone = document.getElementById('leadPhone').value.trim();
+    const msg = document.getElementById('leadMsg').value.trim();
+    if(!name||!phone) return alert('Nome e telefone são obrigatórios');
+    // armazenar no localStorage (substituir por envio real em produção)
+    const leads = JSON.parse(localStorage.getItem('pacto:leads')||'[]');
+    leads.unshift({name,phone,msg,date:new Date().toISOString()});
+    localStorage.setItem('pacto:leads',JSON.stringify(leads));
+    alert('Obrigado! Seu pedido de contato foi salvo.');
+    document.getElementById('leadForm').reset();
+  }
+
+  function loadReviews(){
+    const list = JSON.parse(localStorage.getItem('pacto:reviews')||'[]');
+    const container = document.getElementById('reviewsList');
+    container.innerHTML='';
+    if(list.length===0){container.innerHTML='<div style="color:var(--muted)">Ainda não há avaliações — seja o primeiro!</div>';return}
+    list.forEach(r=>{
+      const div = document.createElement('div');div.className='review';
+      div.innerHTML = `<strong>${escapeHtml(r.name)}</strong> — <span style="color:var(--gold)">${'★'.repeat(r.rate)}</span><div style="color:var(--muted);margin-top:6px">${escapeHtml(r.text)}</div><div style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px">${new Date(r.date).toLocaleString('pt-BR')}</div>`;
+      container.appendChild(div);
+    })
+  }
+
+  function addReview(){
+    const name = document.getElementById('rName').value.trim();
+    const rate = Number(document.getElementById('rRate').value);
+    const text = document.getElementById('rText').value.trim();
+    if(!name) return alert('Informe seu nome');
+    const list = JSON.parse(localStorage.getItem('pacto:reviews')||'[]');
+    list.unshift({name,rate,text,date:new Date().toISOString()});
+    localStorage.setItem('pacto:reviews',JSON.stringify(list));
+    document.getElementById('reviewForm').reset();
+    loadReviews();
+    alert('Obrigado pela avaliação!');
+  }
+
+  function escapeHtml(str){return String(str).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]});}
+
+  // carregar avaliações ao abrir
+  loadReviews();
+</script>
+</body>
+</html>
